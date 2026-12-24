@@ -1,0 +1,15 @@
+name: Rename frontend zip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f fc_frontend_sslip.zip fc_frontend_github.zip
+          git commit -m "Replace fc_frontend_github.zip (sslip API, no Vercel)"
+          git push
