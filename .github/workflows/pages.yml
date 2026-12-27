@@ -36,6 +36,13 @@ jobs:
           fi
           ls -la _site
           test -f _site/index.html
+      - name: Point web API and TonConnect manifest to fclegend.duckdns.org
+        run: |
+          sed -i 's#https://3.20.47.97.sslip.io#https://fclegend.duckdns.org#g' _site/index.html
+          printf '%s\n' '{"url":"https://fclegend.duckdns.org/","name":"FC Football Cards","iconUrl":"https://fclegend.duckdns.org/icon-512.png"}' > _site/tonconnect-manifest.json
+          grep -o 'https://fclegend.duckdns.org/api' _site/index.html | head -n 1
+          cat _site/tonconnect-manifest.json
+          ls -la _site
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
